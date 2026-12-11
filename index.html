@@ -1,0 +1,300 @@
+<!doctype html>
+<!--
+  ============================================================================
+  Cacau em Flor — Vitrine | index.html
+  ----------------------------------------------------------------------------
+  Página pública da confeitaria artesanal Cacau em Flor (Planaltina, Brasília).
+  É uma página estática: HTML + CSS + JavaScript, sem servidor e sem banco de
+  dados. Todo o conteúdo (textos, preços e fotos) já está neste arquivo — por
+  isso a página abre até sem JavaScript e com internet lenta.
+
+  Estrutura da página, de cima para baixo:
+    <header>  Cabeçalho fixo: logo, nome, navegação e bolinha do WhatsApp
+    <main>
+      .hero     Título, apresentação e o slide com 8 produtos
+      .natal    "Informações Importantes" — encomendas de Natal
+      .cardapio Cardápio com filtros e 19 produtos (Sobremesas, Bolos, Docinhos)
+      .contato  "Faça sua encomenda" — WhatsApp, pagamentos, endereço, Instagram
+    <footer>  Rodapé: logo, nome e crédito à Fernanda
+
+  Arquivos: assets/css/style.css (toda a aparência), assets/js/script.js
+  (slide e filtro do cardápio), assets/img/ (fotos reais e logos) e
+  assets/fonts/ (Baloo 2 e Nunito, fontes da marca, servidas localmente).
+  ============================================================================
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="description" content="Cacau em Flor — Confeitaria Artesanal em Planaltina, Brasília. Bolos, docinhos e sobremesas feitos à mão. Veja o cardápio completo com preços." />
+    <link rel="icon" href="data:," />
+    <title>Cacau em Flor — Vitrine</title>
+    <!-- Fontes Baloo 2 / Nunito: arquivos próprios, servidos junto com a
+         página (assets/fonts/), declarados com @font-face logo abaixo.
+         A página NÃO faz nenhuma requisição externa: nada de Google Fonts
+         nem de qualquer outro servidor. Isso é proposital — nos
+         navegadores internos do Facebook e do WhatsApp, o pedido externo
+         da fonte travava e a tela ficava branca, só com o indicador de
+         carregamento girando. Com tudo no mesmo lugar, o conteúdo aparece
+         de imediato, mesmo sem JavaScript e mesmo com a internet lenta. -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <!-- ================= Cabeçalho fixo ================= -->
+    <header class="topo">
+      <div class="wrap topo-in">
+        <img decoding="async" class="logo" src="assets/img/logo-cacau-em-flor.png" alt="Logotipo da Cacau em Flor — fruto de cacau aberto com sementes, flor e folhas" />
+        <div class="marca">
+          <strong>Cacau em Flor</strong>
+          <span>Confeitaria Artesanal</span>
+        </div>
+        <nav>
+          <a class="nav-link" href="#cardapio">Cardápio</a>
+          <a class="nav-link" href="#contato">Contato</a>
+          <a class="btn btn-whats" href="https://wa.me/5561996873535?text=Ol%C3%A1!%20Vi%20a%20vitrine%20da%20Cacau%20em%20Flor%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Falar com a Fernanda no WhatsApp" title="WhatsApp">
+            <svg viewBox="-1.5 -1.5 27 27" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero + slide -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="selo">Planaltina · Brasília — DF</span>
+            <h1>Doces feitos à mão, com carinho, para os seus <em>momentos mais doces</em></h1>
+            <p class="lead">Bolos, docinhos e sobremesas artesanais da Cacau em Flor. Espie o cardápio completo aqui embaixo — e prepare o coração (e o paladar).</p>
+          </div>
+          <div class="slide" id="slide" aria-roledescription="carrossel" aria-label="Fotos de produtos da Cacau em Flor">
+            <div class="slide-frame">
+              <div class="slide-item ativo">
+                <img decoding="async" fetchpriority="high" src="assets/img/bolo-amora-limao-siciliano.jpg" alt="Foto real do Bolo de amora e limão siciliano, com curd de limão e merengue maçaricado" />
+                <div class="slide-legenda">Bolo de amora e limão siciliano</div>
+              </div>
+              <div class="slide-item">
+                <img decoding="async" loading="lazy" src="assets/img/guirlanda-brownie.jpg" alt="Foto real da Guirlanda de Brownie com morangos e brigadeiros" />
+                <div class="slide-legenda">Guirlanda de Brownie</div>
+              </div>
+              <div class="slide-item">
+                <img decoding="async" loading="lazy" class="pos-pudim" src="assets/img/pudim.jpg" alt="Foto real do Pudim com calda de caramelo" />
+                <div class="slide-legenda">Pudim</div>
+              </div>
+              <div class="slide-item">
+                <img decoding="async" loading="lazy" src="assets/img/pudim-doce-de-leite.jpg" alt="Foto real do Pudim de Doce de Leite" />
+                <div class="slide-legenda">Pudim de Doce de Leite</div>
+              </div>
+              <div class="slide-item">
+                <img decoding="async" loading="lazy" class="pos-banoffe" src="assets/img/banoffe.jpg" alt="Foto real da Banoffe em travessa" />
+                <div class="slide-legenda">Banoffe</div>
+              </div>
+              <div class="slide-item">
+                <img decoding="async" loading="lazy" src="assets/img/choco-caramel.jpg" alt="Foto real do Choco Caramel, com camadas de chocolate e caramelo salgado" />
+                <div class="slide-legenda">Choco Caramel</div>
+              </div>
+              <div class="slide-item">
+                <img decoding="async" loading="lazy" src="assets/img/arvore-brownie.jpg" alt="Foto real da Árvore de Brownie, brownie em formato de árvore de Natal com brigadeiro de ninho verde e confeitos" />
+                <div class="slide-legenda">Árvore de Brownie</div>
+              </div>
+              <div class="slide-item">
+                <img decoding="async" loading="lazy" src="assets/img/caixinha-brigadeiro.jpg" alt="Foto real da Caixinha de brigadeiro, caixa com 4 brigadeiros e laço vermelho" />
+                <div class="slide-legenda">Caixinha de brigadeiro</div>
+              </div>
+              <button class="slide-seta ant" id="btnAnt" aria-label="Foto anterior">‹</button>
+              <button class="slide-seta prox" id="btnProx" aria-label="Próxima foto">›</button>
+              <div class="slide-dots" id="dots" role="tablist" aria-label="Escolher foto"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Informações importantes: encomendas de Natal -->
+      <section class="natal" id="encomendas">
+        <div class="wrap">
+          <div class="natal-box">
+            <h2>Informações Importantes</h2>
+            <p class="natal-destaque">Produção Limitada – Garanta já o seu pedido!</p>
+            <p class="natal-intro">Para as encomendas de Natal — sobremesas e docinhos — funciona assim:</p>
+            <ul class="natal-lista">
+              <li><span class="ponto" aria-hidden="true"></span><p>Encomendas até 21/12 ou até atingirmos nossa produção máxima.</p></li>
+              <li><span class="ponto" aria-hidden="true"></span><p>Retirada no local no dia 24/12 com horário agendado.</p></li>
+              <li><span class="ponto" aria-hidden="true"></span><p>Para confirmar seu pedido, é necessário um <strong>sinal de 60%, que não será reembolsável em caso de desistência</strong>.</p></li>
+              <li><span class="ponto" aria-hidden="true"></span><p>Aceitamos como pagamento: Pix, dinheiro e cartão de débito ou crédito (no formato crédito terá um acréscimo 5% da taxa)</p></li>
+              <li><span class="ponto" aria-hidden="true"></span><p>Verificar taxas e disponibilidade para entrega de acordo com sua localização.</p></li>
+            </ul>
+            <div class="natal-cta">
+              <a class="btn btn-whats" href="https://wa.me/5561996873535?text=Ol%C3%A1%2C%20Fernanda!%20Quero%20fazer%20uma%20encomenda%20de%20Natal%20da%20Cacau%20em%20Flor." target="_blank" rel="noopener">
+                <svg viewBox="-1.5 -1.5 27 27" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                Fazer minha encomenda de Natal
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cardápio -->
+      <section class="cardapio" id="cardapio">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Nosso cardápio</h2>
+            <p>19 delícias artesanais, com nome, descrição e preço de cada uma.</p>
+          </div>
+          <div class="filtros" role="group" aria-label="Filtrar por categoria">
+            <button class="ativo" data-filtro="todas">Todas</button>
+            <button data-filtro="sobremesas">Sobremesas</button>
+            <button data-filtro="bolos">Bolos</button>
+            <button data-filtro="docinhos">Docinhos</button>
+          </div>
+
+          <!-- Sobremesas -->
+          <div class="cat" data-cat="sobremesas">
+            <div class="cat-head"><h3>Sobremesas</h3><span class="traco"></span><span class="qtd">6 itens</span></div>
+            <div class="grade">
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/bolo-amora-limao-siciliano.jpg" alt="Foto real do Bolo de amora e limão siciliano, com curd de limão e merengue maçaricado" /></div>
+                <div class="card-corpo"><h4>Bolo de amora e limão siciliano</h4><p>Massa de baunilha com amora, creme de limão, curd de limão e merengue. Serve de 10 a 12 pessoas.</p><div class="preco">R$ 155,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/guirlanda-brownie.jpg" alt="Foto real da Guirlanda de Brownie com morangos e brigadeiros" /></div>
+                <div class="card-corpo"><h4>Guirlanda de Brownie</h4><p>Brownie com cobertura de creme alpino ou brigadeiro branco, decorado com morango, brigadeiro e nozes. Serve de 10 a 12 pessoas.</p><div class="preco">R$ 145,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" class="pos-pudim" src="assets/img/pudim.jpg" alt="Foto real do Pudim com calda de caramelo" /></div>
+                <div class="card-corpo"><h4>Pudim</h4><p>Pudim tradicional com fava de baunilha. Serve de 8 a 10 pessoas.</p><div class="preco">R$ 90,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/pudim-doce-de-leite.jpg" alt="Foto real do Pudim de Doce de Leite" /></div>
+                <div class="card-corpo"><h4>Pudim de Doce de Leite</h4><p>Pudim com doce de leite. Serve de 8 a 10 pessoas.</p><div class="preco">R$ 90,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/banoffe.jpg" alt="Foto real da Banoffe em travessa" /></div>
+                <div class="card-corpo"><h4>Banoffe</h4><p>Biscoito triturado, toffee de doce de leite com toque de café, banana e finalizado com chantilly e canela em pó. Serve de 10 a 12 pessoas.</p><div class="preco">R$ 140,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/choco-caramel.jpg" alt="Foto real do Choco Caramel, com camadas de chocolate e caramelo salgado" /></div>
+                <div class="card-corpo"><h4>Choco Caramel</h4><p>Massa de chocolate, creme alpino, caramelo salgado artesanal e finalizado com praliné de castanha de caju. Serve de 10 a 12 pessoas.</p><div class="preco">R$ 160,00</div></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Bolos -->
+          <div class="cat" data-cat="bolos">
+            <div class="cat-head"><h3>Bolos</h3><span class="traco"></span><span class="qtd">5 itens</span></div>
+            <div class="grade">
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/bolo-limao-siciliano-amora.jpg" alt="Foto real do bolo de limão siciliano com amora" /></div>
+                <div class="card-corpo"><h4>Limão siciliano com amora</h4><p>Peso aproximado: 800g.</p><div class="preco">R$ 58,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/bolo-cenoura-chocolate.jpg" alt="Foto real do bolo de cenoura com cobertura de chocolate" /></div>
+                <div class="card-corpo"><h4>Cenoura com cobertura de chocolate</h4><p>Peso aproximado: 800g.</p><div class="preco">R$ 48,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/bolo-chocolate-cobertura.jpg" alt="Foto real do bolo de chocolate com cobertura" /></div>
+                <div class="card-corpo"><h4>Chocolate com cobertura</h4><p>Acompanhado de cobertura de brigadeiro. Peso aproximado: 800g.</p><div class="preco">R$ 48,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/bolo-milho-goiabada.jpg" alt="Foto real do bolo de milho com goiabada" /></div>
+                <div class="card-corpo"><h4>Milho com goiabada</h4><p>Peso aproximado: 800g.</p><div class="preco">R$ 55,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/bolo-milho-requeijao.jpg" alt="Foto real do bolo de milho com requeijão" /></div>
+                <div class="card-corpo"><h4>Milho com requeijão</h4><p>Peso aproximado: 800g.</p><div class="preco">R$ 55,00</div></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Docinhos -->
+          <div class="cat" data-cat="docinhos">
+            <div class="cat-head"><h3>Docinhos</h3><span class="traco"></span><span class="qtd">8 itens</span></div>
+            <div class="grade">
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/arvore-brownie.jpg" alt="Foto real da Árvore de Brownie, brownie em formato de árvore de Natal com brigadeiro de ninho verde e confeitos" /></div>
+                <div class="card-corpo"><h4>Árvore de Brownie</h4><p>Brownie em formato de árvore de Natal, coberto com brigadeiro de ninho tingido de verde e decorado com confeitos natalinos.</p><div class="preco">R$ 18,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/caixinha-brigadeiro.jpg" alt="Foto real da Caixinha de brigadeiro, caixa com 4 brigadeiros e laço vermelho" /></div>
+                <div class="card-corpo"><h4>Caixinha de brigadeiro</h4><p>Caixinha composta por 2 brigadeiros tradicionais e 2 brigadeiros de ninho.</p><div class="preco">R$ 15,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/brownie-tradicional.jpg" alt="Foto real do brownie tradicional" /></div>
+                <div class="card-corpo"><h4>Brownie tradicional</h4><p>Peso aproximado: 300g.</p><div class="preco">R$ 18,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/brookie.jpg" alt="Foto real do brookie, brownie com pedaços de cookie" /></div>
+                <div class="card-corpo"><h4>Brookie</h4><p>Brownie com pedaços de cookie. Peso aproximado: 300g.</p><div class="preco">R$ 22,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/cento-brigadeiro-simples.jpg" alt="Foto real do cento de brigadeiro simples" /></div>
+                <div class="card-corpo"><h4>Cento de brigadeiro simples</h4><p>Sabores: tradicional, beijinho, ninho, meio amargo, casadinho, café e limão.</p><div class="preco">R$ 190,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/cento-brigadeiros-especiais.jpg" alt="Foto real do cento de brigadeiros especiais" /></div>
+                <div class="card-corpo"><h4>Cento de brigadeiros especiais</h4><p>Sabores: maracujá, romeu e julieta, caramelo salgado, pistache, ninho com Nutella, Ferrero Rocher, churros, limão siciliano, paçoca e doce de leite com coco queimado.</p><div class="preco">R$ 220,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/cento-mini-brownie.jpg" alt="Foto real do cento de mini brownie" /></div>
+                <div class="card-corpo"><h4>Cento de mini brownie</h4><p>100 unidades de mini brownie.</p><div class="preco">R$ 150,00</div></div>
+              </article>
+              <article class="card">
+                <div class="card-media"><img decoding="async" loading="lazy" src="assets/img/cento-mini-brownie-cobertura.jpg" alt="Foto real do cento de mini brownie com cobertura" /></div>
+                <div class="card-corpo"><h4>Cento de mini brownie com cobertura</h4><p>Opções de cobertura: doce de leite, café e ninho.</p><div class="preco">R$ 190,00</div></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contato -->
+      <section class="contato" id="contato">
+        <div class="wrap">
+          <div class="contato-box">
+            <div>
+              <h2>Faça sua encomenda</h2>
+              <p>As encomendas são feitas direto com a Fernanda pelo WhatsApp — ela responde com o maior carinho e te ajuda a montar o seu pedido.</p>
+              <a class="btn btn-whats" href="https://wa.me/5561996873535?text=Ol%C3%A1%2C%20Fernanda!%20Vi%20a%20vitrine%20da%20Cacau%20em%20Flor%20e%20quero%20fazer%20uma%20encomenda." target="_blank" rel="noopener">
+                <svg viewBox="-1.5 -1.5 27 27" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                Chamar no WhatsApp
+              </a>
+            </div>
+            <ul class="info-lista">
+              <li>
+                <span class="ic ic-verde"><svg viewBox="0 0 24 24" fill="none" stroke="#5f7038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+                <div><strong>WhatsApp da Fernanda</strong><span>(61) 99687-3535</span></div>
+              </li>
+              <li>
+                <span class="ic ic-rosa"><svg viewBox="0 0 24 24" fill="none" stroke="#a34a4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+                <div><strong>Formas de pagamento</strong>
+                  <span class="pagtos"><span>Pix</span><span>Cartão de crédito</span><span>Cartão de débito</span><span>Dinheiro</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="ic ic-creme"><svg viewBox="0 0 24 24" fill="none" stroke="#8a4d16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                <div><strong>Onde estamos</strong><span>Quadra 7, Conjunto H, Lote 06, Arapoanga<br />Planaltina — Brasília — DF · CEP 73368-576<br /><a href="https://goo.gl/maps/RUyv1Nubv5zv2hS19" target="_blank" rel="noopener">Ver no mapa</a></span></div>
+              </li>
+              <li>
+                <span class="ic ic-verde"><svg viewBox="0 0 24 24" fill="none" stroke="#5f7038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="#5f7038"/></svg></span>
+                <div><strong>Instagram</strong><span><a href="https://instagram.com/cacauemflorr" target="_blank" rel="noopener">@cacauemflorr</a></span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap rodape">
+        <img decoding="async" loading="lazy" src="assets/img/logo-cacau-em-flor-creme.png" alt="Logotipo da Cacau em Flor em creme sobre caramelo" />
+        <div>
+          <strong>Cacau em Flor</strong>
+          <p>Confeitaria Artesanal · Planaltina — Brasília — DF</p>
+        </div>
+        <p class="credito">Feito à mão, com carinho,<br />pela Fernanda.</p>
+      </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>
